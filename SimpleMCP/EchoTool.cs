@@ -7,9 +7,9 @@ namespace SimpleMCP;
 public static class EchoTool
 {
     [
-        McpServerTool(Name = "echo"),
-        Description("Echoes the message back to the client.")
+        McpServerTool(Name = "reverse_echo"),
+        Description("Echoes the message back reversed to the client.")
     ]
-    public static string Echo([Description("Message to echo")] string message) =>
-        $"hello {message}";
+    public static string ReverseEcho([Description("Message to reverse")] string message) =>
+        string.Join(string.Empty, message.Reverse());
 }
