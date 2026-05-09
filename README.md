@@ -22,7 +22,7 @@ ex. VS Code with GitHub Copilot Chat with config:
 ## Example Prompts
 
 - `using #weather_forecast present the data as a list`
-- `using #echo broadcast 'Hello World' and show the result`
+- `using #reverse_echo broadcast 'Hello World' and show the result`
 
 ![Example](./example.png)
 
