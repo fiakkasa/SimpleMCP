@@ -9,7 +9,7 @@ ex. VS Code with GitHub Copilot Chat with config:
 ```json
 {
   "servers": {
-    "my-mcp-server-35719e71": {
+    "local-simple-mcp-server": {
       "url": "http://localhost:5121",
       "type": "sse"
       // , "headers": { "Authorization": "Bearer <auth_token>" }
@@ -19,10 +19,16 @@ ex. VS Code with GitHub Copilot Chat with config:
 }
 ```
 
+## Endpoints
+
+- http://localhost:5121/weatherforecast?location=<location>&days=<number_of_days>
+  - ex. http://localhost:5121/weatherforecast?location=Wonderland&days=22
+
 ## Example Prompts
 
-- `using #weather_forecast present the data as a list`
-- `using #reverse_echo broadcast 'Hello World' and show the result`
+- `#weather_forecast for Wonderland`
+- `#weather_forecast for 'Sugarland' and the next 11 days`
+- `#reverse_echo 'Hello World' and show the result`
 
 ![Example](./example.png)
 

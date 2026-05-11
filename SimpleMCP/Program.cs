@@ -19,10 +19,18 @@ if (app.Environment.IsDevelopment())
 
 app.MapMcp();
 app.MapGet(
-    "/weatherforecast", 
-    (WeatherService service, CancellationToken cancellationToken) => 
-        service.GetWeather(cancellationToken)
-)
-.WithName("GetWeatherForecast");
+    "/weatherforecast",
+    (
+        WeatherService service,
+        string? location = null,
+        int days = 10,
+        CancellationToken cancellationToken = default
+    ) =>
+        service.GetWeather(
+            location,
+            days,
+            cancellationToken
+        )
+);
 
 app.Run();

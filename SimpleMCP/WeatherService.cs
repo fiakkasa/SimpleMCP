@@ -17,9 +17,15 @@ public class WeatherService
         ("Sweltering", [40, 45]),
         ("Scorching", [45, 50])
     ];
-    public async IAsyncEnumerable<WeatherForecast> GetWeather([EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public async IAsyncEnumerable<WeatherForecast> GetWeather(
+        string? location = null,
+        int days = 10,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default
+    )
     {
-        for (var i = 0; i < 10; i++)
+        var numberOfDays = Math.Max(1, Math.Min(days, 100));
+
+        for (var i = 0; i < numberOfDays; i++)
         {
             if (cancellationToken.IsCancellationRequested)
             {
@@ -29,6 +35,7 @@ public class WeatherService
             var (summary, temperatureRange) = _summaries[Random.Shared.Next(_summaries.Length)];
             yield return new WeatherForecast
             (
+                location,
                 DateOnly.FromDateTime(DateTime.Now.AddDays(i)),
                 Random.Shared.Next(temperatureRange[0], temperatureRange[1]),
                 summary
