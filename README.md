@@ -27,7 +27,7 @@ ex. VS Code with GitHub Copilot Chat with config:
 ## Example Prompts
 
 - `#weather_forecast for Wonderland`
-- `#weather_forecast for 'Sugarland' and the next 11 days`
+- `#weather_forecast for 'Sugarland' and the next 12 days`
 - `#reverse_echo 'Hello World' and show the result`
 
 ![Example](./example.png)
